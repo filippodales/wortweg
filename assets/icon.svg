@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Three signature der/die/das accent stripes at top -->
+  <rect x="96" y="76" width="96" height="18" rx="9" fill="#60A5FA"/>
+  <rect x="208" y="76" width="96" height="18" rx="9" fill="#F87171"/>
+  <rect x="320" y="76" width="96" height="18" rx="9" fill="#34D399"/>
+  <!-- Stylized W monogram -->
+  <path d="M98 164 L156 364 L212 222 L256 320 L300 222 L356 364 L414 164"
+        fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="418" r="14" fill="#FBBF24"/>
+</svg>

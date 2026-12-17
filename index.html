@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WortWeg — Lessico Tedesco A1 → B2</title>
+  <meta name="description" content="Web app gratuita e offline per imparare il lessico tedesco (der/die/das, Perfekt, quiz, scrittura e pronuncia) da A1.1 verso B2.">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="WortWeg">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigazione principale">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" width="36" height="36">
+        <div>
+          <div class="brand-name">WortWeg</div>
+          <div class="brand-sub">Tedesco A1 → B2</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="desktop-nav">
+        <button class="nav-btn active" data-tab="today">
+          <span class="nav-ico">🎯</span>
+          <span>Oggi</span>
+          <span class="nav-pill" id="nav-due-badge" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-tab="train">
+          <span class="nav-ico">⚡</span>
+          <span>Allena</span>
+        </button>
+        <button class="nav-btn" data-tab="packs">
+          <span class="nav-ico">📚</span>
+          <span>Pacchetti</span>
+        </button>
+        <button class="nav-btn" data-tab="dictionary">
+          <span class="nav-ico">🔍</span>
+          <span>Dizionario</span>
+        </button>
+        <button class="nav-btn" data-tab="progress">
+          <span class="nav-ico">📈</span>
+          <span>Progresso &amp; Guida</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="legend-mini">
+          <span class="dot dot-der">der</span>
+          <span class="dot dot-die">die</span>
+          <span class="dot dot-das">das</span>
+          <span class="dot dot-verb">Verb</span>
+        </div>
+        <button class="icon-pill-btn" id="theme-toggle-desktop" title="Cambia tema chiaro/scuro">
+          <span id="theme-icon-desktop">🌙</span>
+          <span>Tema</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <div class="brand-compact">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" width="28" height="28">
+        <span class="brand-name">WortWeg</span>
+        <span class="level-chip" id="header-focus-chip">A1.2</span>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="header-streak" title="Giorni di fila">🔥 0</span>
+        <button class="icon-btn" id="theme-toggle-mobile" aria-label="Cambia tema">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main class="main-content" id="main-view" tabindex="-1">
+      <div class="loading-state">Caricamento lessico…</div>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" id="mobile-nav" aria-label="Navigazione mobile">
+      <button class="bnav-btn active" data-tab="today">
+        <span class="bnav-ico">🎯</span>
+        <span class="bnav-lbl">Oggi</span>
+        <span class="bnav-dot" id="bnav-due-badge" hidden></span>
+      </button>
+      <button class="bnav-btn" data-tab="train">
+        <span class="bnav-ico">⚡</span>
+        <span class="bnav-lbl">Allena</span>
+      </button>
+      <button class="bnav-btn" data-tab="packs">
+        <span class="bnav-ico">📚</span>
+        <span class="bnav-lbl">Pacchetti</span>
+      </button>
+      <button class="bnav-btn" data-tab="dictionary">
+        <span class="bnav-ico">🔍</span>
+        <span class="bnav-lbl">Dizionario</span>
+      </button>
+      <button class="bnav-btn" data-tab="progress">
+        <span class="bnav-ico">📈</span>
+        <span class="bnav-lbl">Progresso</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Host -->
+  <div id="modal-root" class="modal-backdrop" hidden></div>
+
+  <!-- Toast Host -->
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
