@@ -1,13 +1,13 @@
 {
-  "name": "WortWeg — Lessico Tedesco A1 → B2",
+  "name": "WortWeg",
   "short_name": "WortWeg",
-  "description": "App personale di ripetizione spaziata per imparare il lessico tedesco (der/die/das, Perfekt, quiz e pronuncia) da A1.1 verso B2.",
+  "description": "4.000 parole tedesche (~95% del parlato) con algoritmo adattivo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF8F5",
-  "theme_color": "#2563EB",
+  "background_color": "#FAF9F6",
+  "theme_color": "#1D4ED8",
   "lang": "it",
   "icons": [
     {

@@ -1,32 +1,17 @@
-# WortWeg — Lessico Tedesco A1 → B2
+# WortWeg
 
-Web app gratuita, responsive e **PWA offline-first** per imparare il vocabolario tedesco su telefono, tablet e computer — pensata per italofoni che partono dal livello **A1.1 / A1.2** e puntano a costruire solide basi verso **A2 → B1 → B2**.
+**4.000 lemmi tedeschi reali (~95% del tedesco parlato). Un solo pulsante. Algoritmo adattivo.**
 
-## Cosa include
+👉 **Apri l'app:** https://filippodales.github.io/wortweg/
 
-- **721 parole tedesche curate a mano** (zero duplicati) in **4 livelli** (`A1.1`, `A1.2`, `A2.1`, `A2.2`) e **19 pacchetti tematici** (città & trasporti, casa & mobili, WG & trasloco, lavoro & quotidiano, shopping & meteo, verbi con Perfekt & Dativ, salute, viaggi, università, opinioni, connettori B1/B2 e vita in Germania).
-- **Articoli colorati (`der` blu · `die` rosso · `das` verde)**, plurali, 3ª persona singolare + Perfekt (`hat`/`ist`) per i verbi, frasi d'esempio contestuali e note mirate per italofoni (suffissi di genere, falsi amici, verbi + Dativ).
-- **Ripetizione Spaziata (SM-2 adattato)** con coda giornaliera calibrata (default: **10 parole nuove/giorno** — ritmo sostenibile verso il B2).
-- **4 modalità di allenamento**:
-  1. **Flashcard SRS** (`DE → IT`, `IT → DE`, o `Mista`) con scorciatoie da tastiera su PC.
-  2. **Der · Die · Das Sprint** — allenatore mirato sui generi dei sostantivi con tracciamento degli errori.
-  3. **Quiz Rapido** (4 opzioni, comodo con una mano dal telefono).
-  4. **Scrittura Attiva** con barra rapida **`ä ö ü ß`** e supporto tollerante `ae/oe/ue/ss`.
-- **Pronuncia audio `de-DE`** (velocità normale e lenta `0.72x` tramite Web Speech API).
-- **Le mie parole**: aggiungi nuove parole incontrate a lezione o nella vita quotidiana.
-- **Guida rapida integrata**: regole `der/die/das`, `haben vs sein` nel Perfekt, top 10 verbi + Dativ, falsi amici e roadmap A1 → B2.
-- **Sync cross-device senza account**: esporta/incolla un codice compatto o un file `.json` per spostare i progressi tra telefono, tablet e PC.
+## Come funziona
 
-## Installazione come App (PWA)
-
-- **iPhone / iPad (Safari)**: Apri il link → Condividi → *Aggiungi alla schermata Home*.
-- **Android (Chrome)**: Menu `⋮` → *Installa app* / *Aggiungi a schermata Home*.
-- **Desktop (Chrome / Edge)**: Icona di installazione nella barra indirizzi.
-
-## Sviluppo locale
-
-Nessuna dipendenza o build step richiesto: basta servire la cartella con qualsiasi server statico, ad esempio:
-
-```bash
-python -m http.server 8080
-```
+- **Interfaccia al minimo:** nessuna scelta di livello, nessuna categoria, nessuna impostazione. Apri, premi **Inizia**, tocca la carta per vedere la traduzione e scorri a destra (**La so**) o a sinistra (**Non la so**). Tema chiaro/scuro automatico del dispositivo.
+- **Distribuzione di frequenza reale (Zipf):** i 4.000 lemmi sono ordinati per frequenza nel tedesco parlato (OpenSubtitles + Wiktionary) così da coprire ~95,3% delle parole realmente pronunciate in Germania.
+- **Algoritmo intelligente:**
+  - Parte dalle parole più probabili e calibra automaticamente la tua frontiera di conoscenza dai primi swipe.
+  - Le parole sbagliate tornano subito in memoria a breve termine (dopo 3 carte, poi dopo 8), prima di passare al ripasso spaziato sulla curva dell'oblio.
+  - I ripassi sono prioritizzati per **impatto probabilistico** (non dimentichi prima le parole più comuni).
+  - Sulle parole consolidate, l'algoritmo attiva automaticamente il richiamo inverso (`IT → DE`).
+- **Forme grammaticali essenziali:** articoli colorati (`der` / `die` / `das`) + plurale per i sostantivi; infinito in grande con le 3 forme (`Präsens · Präteritum · Perfekt`) sotto per ogni verbo; pronuncia audio `de-DE`.
+- **PWA offline:** installabile su iPhone, iPad, Android e computer (*Aggiungi alla schermata Home*).

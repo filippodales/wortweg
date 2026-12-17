@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wortweg-cache-v1';
+const CACHE_NAME = 'wortweg-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,17 +8,9 @@ const ASSETS = [
   './assets/icon-512.png',
   './css/styles.css',
   './js/app.js',
-  './js/srs.js',
-  './js/storage.js',
+  './js/engine.js',
   './js/audio.js',
-  './js/utils.js',
-  './js/data/index.js',
-  './js/data/packs.js',
-  './js/data/schema.js',
-  './js/data/a1_1.js',
-  './js/data/a1_2.js',
-  './js/data/a2_1.js',
-  './js/data/a2_2.js'
+  './data/words.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,9 +21,9 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -40,7 +32,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML/JS/CSS so GitHub Pages updates propagate immediately, with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {
